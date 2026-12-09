@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sifat Ahmed Kowmik | Portfolio</title>
+<meta name="description" content="Portfolio of Sifat Ahmed Kowmik, CSE student at Brac University aiming for cloud computing and distributed systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #000;
+    --fg: #fff;
+    --dim: #8a8a8a;
+    --line: #333;
+  }
+  :root[data-theme="light"] {
+    --bg: #fff;
+    --fg: #000;
+    --dim: #6a6a6a;
+    --line: #ccc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Press Start 2P", monospace;
+    font-size: 11px;
+    line-height: 2;
+    -webkit-font-smoothing: none;
+    transition: background .3s, color .3s;
+  }
+  a { color: inherit; }
+  ::selection { background: var(--fg); color: var(--bg); }
+
+  /* pixel star background */
+  #stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  .star {
+    position: absolute; width: 3px; height: 3px; background: var(--fg);
+    opacity: .15; animation: twinkle 4s steps(2) infinite;
+  }
+  @keyframes twinkle { 50% { opacity: .5; } }
+
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--bg); border-bottom: 2px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; }
+  nav ul { list-style: none; display: flex; gap: 18px; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--dim); }
+  nav a:hover, nav a:focus-visible { color: var(--fg); }
+  .logo { color: var(--fg); }
+  button {
+    font: inherit; background: transparent; color: var(--fg);
+    border: 2px solid var(--fg); padding: 6px 10px; cursor: pointer;
+  }
+  button:hover, button:focus-visible, button.active { background: var(--fg); color: var(--bg); }
+
+  section { padding: 80px 0 20px; }
+  h2 { font-size: 14px; font-weight: normal; margin-bottom: 28px; }
+  h2::before { content: "> "; color: var(--dim); }
+
+  /* hero */
+  .hero { padding-top: 90px; min-height: 70vh; }
+  .hero h1 { font-size: clamp(18px, 4.6vw, 34px); font-weight: normal; line-height: 1.5; margin-bottom: 24px; }
+  .hero p { color: var(--dim); max-width: 600px; }
+  .cursor { display: inline-block; width: 0.6em; height: 1em; background: var(--fg); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .cta { margin-top: 36px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .cta a { text-decoration: none; border: 2px solid var(--fg); padding: 10px 14px; }
+  .cta a:hover, .cta a:focus-visible { background: var(--fg); color: var(--bg); }
+
+  /* about */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .box { border: 2px solid var(--line); padding: 18px; transition: border-color .2s, transform .2s; }
+  .box:hover { border-color: var(--fg); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--fg); }
+  .box h3 { font-size: 11px; font-weight: normal; margin-bottom: 10px; }
+  .box p, .box li { color: var(--dim); }
+  .box ul { list-style: none; }
+  .box li::before { content: "+ "; color: var(--fg); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tag { border: 2px solid var(--fg); padding: 2px 8px; font-size: 9px; line-height: 1.8; }
+
+  /* playground */
+  .play { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+  .stage { border: 2px solid var(--fg); background: var(--bg); position: relative; }
+  #cv { width: 100%; height: auto; display: block; image-rendering: pixelated; cursor: grab; touch-action: none; }
+  #cv:active { cursor: grabbing; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .play p { color: var(--dim); }
+
+  /* projects */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .card { border: 2px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 10px; transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .card:hover { border-color: var(--fg); transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--fg); }
+  .card h3 { font-size: 11px; font-weight: normal; line-height: 1.7; }
+  .card p { color: var(--dim); font-size: 10px; }
+  .card .link { margin-top: auto; text-decoration: none; border-bottom: 2px solid var(--fg); align-self: flex-start; }
+  .card .link:hover { background: var(--fg); color: var(--bg); }
+  .status { font-size: 9px; color: var(--dim); }
+
+  /* contact */
+  .contact-list { list-style: none; display: grid; gap: 14px; }
+  .contact-list a { display: flex; justify-content: space-between; gap: 12px; text-decoration: none; border: 2px solid var(--line); padding: 14px 16px; transition: all .15s; }
+  .contact-list a:hover, .contact-list a:focus-visible { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .contact-list span:last-child { color: var(--dim); }
+  .contact-list a:hover span:last-child { color: var(--bg); }
+
+  footer { margin-top: 80px; border-top: 2px solid var(--line); padding: 24px 0 40px; color: var(--dim); font-size: 9px; }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s steps(6), transform .6s steps(6); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 720px) {
+    .grid2, .play { grid-template-columns: 1fr; }
+    nav ul { gap: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .star, .cursor { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .box, .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div id="stars" aria-hidden="true"></div>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">SAK_</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#playground">Play</a></li>
+      <li><a href="#electronics">Electronics</a></li>
+      <li><a href="#code">Code</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="themeBtn" type="button" aria-label="Toggle black and white theme">INVERT</button>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="reveal">HELLO, I'M<br>SIFAT AHMED KOWMIK<span class="cursor" aria-hidden="true"></span></h1>
+    <p class="reveal" id="typed" aria-label="CSE student at Brac University. Aiming for cloud computing and distributed systems."><b><h2>Founder and CEO of FLYEYE. </h2></b>CSE student at Brac University. Aiming for cloud computing and distributed systems.</p>
+    <div class="cta reveal">
+      <a href="#electronics">VIEW PROJECTS</a>
+      <a href="#contact">CONTACT ME</a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="reveal">ABOUT</h2>
+    <div class="grid2">
+      <div class="box reveal">
+        <h3>WHO</h3>
+        <p>Computer Science student at Brac University. My goal is to work in cloud computing and distributed systems.</p>
+      </div>
+      <div class="box reveal">
+        <h3>NOW LEARNING</h3>
+        <p>Java. Before that I learned HTML and CSS.</p>
+      </div>
+      <div class="box reveal">
+        <h3>SKILLS</h3>
+        <div class="tags">
+          <span class="tag">Data Annotation</span>
+          <span class="tag">Image Annotation</span>
+          <span class="tag">Video Annotation</span>
+          <span class="tag">Web Development</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">Java (learning)</span>
+        </div>
+      </div>
+      <div class="box reveal">
+        <h3>LANGUAGES</h3>
+        <ul>
+          <li>Bangla (fluent)</li>
+          <li>English (fluent)</li>
+          <li>Hindi (understand and speak)</li>
+          <li>German (a little)</li>
+        </ul>
+      </div>
+      <div class="box reveal" style="grid-column: 1 / -1;">
+        <h3>OFF DUTY</h3>
+        <p>I love working with electronics, and I play battle royale games in my free time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAYGROUND -->
+  <section id="playground">
+    <h2 class="reveal">PLAYGROUND</h2>
+    <div class="play reveal">
+      <div>
+        <div class="stage"><canvas id="cv" width="256" height="256" aria-label="Interactive 3D wireframe shape. Drag to rotate."></canvas></div>
+      </div>
+      <div>
+        <p>A tiny 3D toy made in pure JavaScript. Drag the shape to spin it, or move your pointer over it to nudge it. Pick a shape below.</p>
+        <div class="controls">
+          <button type="button" class="shape active" data-shape="cube">CUBE</button>
+          <button type="button" class="shape" data-shape="pyramid">PYRAMID</button>
+          <button type="button" class="shape" data-shape="octa">OCTA</button>
+          <button type="button" id="spinBtn">AUTO: ON</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELECTRONICS -->
+  <section id="electronics">
+    <h2 class="reveal">ELECTRONICS PROJECTS</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <span class="status">[ IN PROGRESS ]</span>
+        <h3>LINE-FOLLOWING ROBOT</h3>
+        <p>Robot built on an STM32F411 with a TB6612FNG motor driver and an 8-channel IR sensor array. An OLED and push buttons give an on-board menu for calibration and tuning.</p>
+        <div class="tags"><span class="tag">STM32</span><span class="tag">TB6612FNG</span><span class="tag">IR array</span><span class="tag">OLED</span></div>
+        <!-- TODO: replace # with your repo or video link -->
+        <a class="link" href="#">VIEW MORE</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="status">[ PLACEHOLDER ]</span>
+        <h3>Free style drone</h3>
+        <p>Description: <br>Flight controller: kk2.1.5<br>Motor: Emax 2200kv<br> Transmeter: Flysky fs i6x <br>ESC: LittleBee 30A BLHeli_S OPTO 2-6S Brushless ESC<br>Battery: 3s Lipo battery<br></p>
+
+
+        <div class="tags"><span class="tag">Drone</span></div>
+        
+        
+        <a class="link" href="#">VIEW MORE</a>
+      </article>
+
+<!--
+      <article class="card reveal">
+        <span class="status">[ PLACEHOLDER ]</span>
+        <h3>ANOTHER CIRCUIT OR GADGET</h3>
+        <p>Add photos or a demo video link once you have them.</p>
+        <div class="tags"><span class="tag">Circuit</span><span class="tag">Soldering</span></div>
+        <a class="link" href="#">VIEW MORE</a>
+      </article>
+
+    -->
+    </div>
+  </section>
+
+  <!-- CODE -->
+  <section id="code">
+    <h2 class="reveal">CODING PROJECTS</h2>
+    <div class="cards">
+      <article class="card reveal">
+        <span class="status">[ LIVE ]</span>
+        <h3>THIS PORTFOLIO</h3>
+        <p>8-bit styled personal site made with plain HTML, CSS and JavaScript. Includes a 3D canvas playground.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span></div>
+        <!-- TODO: put your GitHub repo link here -->
+        <a class="link" href="#">SOURCE</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="status">[ PLACEHOLDER ]</span>
+        <h3>JAVA PRACTICE PROJECTS</h3>
+        <p>A collection of programs you write while learning Java. Replace with your best one and link it on GitHub.</p>
+        <div class="tags"><span class="tag">Java</span></div>
+        <a class="link" href="#">SOURCE</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="status">[ PLACEHOLDER ]</span>
+        <h3>WEB PROJECT</h3>
+        <p>Describe a site or web page you built, what problem it solves and what you learned.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+        <a class="link" href="#">SOURCE</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="reveal">CONTACT</h2>
+    <ul class="contact-list reveal">
+      <!-- TODO: replace each href and the text on the right with your real details -->
+      <li><a href="mailto:your.sifatahmedkowmikprof@gmail.com"><span>EMAIL</span><span>sifatahmedkowmikprof@gmail.com</span></a></li>
+      <li><a href="https://github.com/KOWMIK16" target="_blank" rel="noopener"><span>GITHUB</span><span>github.com/KOWMIK16</span></a></li>
+      <li><a href="https://www.linkedin.com/in/sifat-ahmed-kowmik-77a0ba416/" target="_blank" rel="noopener"><span>LINKEDIN</span><span>linkedin.com/in/sifat-ahmed-kowmik-77a0ba416/</span></a></li>
+      <li><a href="https://www.upwork.com/freelancers/~01b2d8e78c52e07a46?mp_source=share" target="_blank" rel="noopener"><span>Upwork</span><span>upwork.com/freelancers/~01b2d8e78c52e07a46?mp_source=share</span></a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <span id="year"></span> SIFAT AHMED KOWMIK. BUILT WITH HTML, CSS AND JS.
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- year ---------- */
+  document.getElementById("year").textContent = "(c) " + new Date().getFullYear();
+
+  /* ---------- pixel stars ---------- */
+  var starsEl = document.getElementById("stars");
+  for (var i = 0; i < 40; i++) {
+    var s = document.createElement("div");
+    s.className = "star";
+    s.style.left = Math.random() * 100 + "%";
+    s.style.top = Math.random() * 100 + "%";
+    s.style.animationDelay = (Math.random() * 4).toFixed(2) + "s";
+    starsEl.appendChild(s);
+  }
+
+  /* ---------- theme toggle (black / white) ---------- */
+  var root = document.documentElement;
+  try {
+    var saved = localStorage.getItem("theme");
+    if (saved === "light") root.setAttribute("data-theme", "light");
+  } catch (e) {}
+  document.getElementById("themeBtn").addEventListener("click", function () {
+    var light = root.getAttribute("data-theme") === "light";
+    if (light) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", "light");
+    try { localStorage.setItem("theme", light ? "dark" : "light"); } catch (e) {}
+  });
+
+  /* ---------- typing effect on tagline ---------- */
+  var typed = document.getElementById("typed");
+  var full = typed.textContent;
+  if (!reduce) {
+    typed.textContent = "";
+    var n = 0;
+    var timer = setInterval(function () {
+      typed.textContent = full.slice(0, ++n);
+      if (n >= full.length) clearInterval(timer);
+    }, 35);
+  }
+
+  /* ---------- scroll reveal ---------- */
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduce) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- 3D playground (pure canvas) ---------- */
+  var cv = document.getElementById("cv");
+  var ctx = cv.getContext("2d");
+  var W = cv.width, H = cv.height;
+
+  var shapes = {
+    cube: {
+      v: [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],
+      e: [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]]
+    },
+    pyramid: {
+      v: [[-1,1,-1],[1,1,-1],[1,1,1],[-1,1,1],[0,-1.2,0]],
+      e: [[0,1],[1,2],[2,3],[3,0],[0,4],[1,4],[2,4],[3,4]]
+    },
+    octa: {
+      v: [[1.3,0,0],[-1.3,0,0],[0,1.3,0],[0,-1.3,0],[0,0,1.3],[0,0,-1.3]],
+      e: [[0,2],[0,3],[0,4],[0,5],[1,2],[1,3],[1,4],[1,5],[2,4],[4,3],[3,5],[5,2]]
+    }
+  };
+  var current = "cube";
+  var ax = 0.5, ay = 0.7;       // angles
+  var vx = 0.006, vy = 0.009;   // angular velocity
+  var auto = true, dragging = false, lastX = 0, lastY = 0;
+
+  function color(name) {
+    return getComputedStyle(root).getPropertyValue(name).trim() || "#fff";
+  }
+
+  function draw() {
+    var fg = color("--fg"), bg = color("--bg"), dim = color("--dim");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // pixel grid
+    ctx.fillStyle = dim;
+    ctx.globalAlpha = 0.25;
+    for (var gx = 8; gx < W; gx += 16) {
+      for (var gy = 8; gy < H; gy += 16) ctx.fillRect(gx, gy, 1, 1);
+    }
+    ctx.globalAlpha = 1;
+
+    var sh = shapes[current];
+    var cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
+    var pts = sh.v.map(function (p) {
+      var x = p[0], y = p[1], z = p[2];
+      var y1 = y * cx - z * sx, z1 = y * sx + z * cx;
+      var x2 = x * cy + z1 * sy, z2 = -x * sy + z1 * cy;
+      var f = 4 / (4 + z2);
+      return { x: W / 2 + x2 * f * 62, y: H / 2 + y1 * f * 62, z: z2 };
+    });
+
+    ctx.strokeStyle = fg;
+    ctx.lineWidth = 2;
+    ctx.lineCap = "square";
+    sh.e.forEach(function (ed) {
+      var a = pts[ed[0]], b = pts[ed[1]];
+      ctx.globalAlpha = 0.45 + 0.55 * (1 - (a.z + b.z + 3) / 6 * 0.9);
+      ctx.beginPath();
+      ctx.moveTo(Math.round(a.x), Math.round(a.y));
+      ctx.lineTo(Math.round(b.x), Math.round(b.y));
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = fg;
+    pts.forEach(function (p) { ctx.fillRect(Math.round(p.x) - 3, Math.round(p.y) - 3, 6, 6); });
+  }
+
+  function tick() {
+    if (!dragging) {
+      if (auto) {
+        // ease back towards gentle auto-spin
+        vx += (0.006 - vx) * 0.02;
+        vy += (0.009 - vy) * 0.02;
+      } else {
+        vx *= 0.94; vy *= 0.94;
+      }
+      ax += vx; ay += vy;
+    }
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  function pos(e) {
+    var r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+  }
+  cv.addEventListener("pointerdown", function (e) {
+    dragging = true; var p = pos(e); lastX = p.x; lastY = p.y;
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener("pointermove", function (e) {
+    var p = pos(e);
+    if (dragging) {
+      var dx = p.x - lastX, dy = p.y - lastY;
+      ay += dx * 6; ax += dy * 6;
+      vy = dx * 6; vx = dy * 6;
+    } else if (e.pointerType === "mouse") {
+      vy += (p.x - lastX) * 0.15; vx += (p.y - lastY) * 0.15;
+    }
+    lastX = p.x; lastY = p.y;
+  });
+  function release() { dragging = false; }
+  cv.addEventListener("pointerup", release);
+  cv.addEventListener("pointercancel", release);
+
+  document.querySelectorAll(".shape").forEach(function (b) {
+    b.addEventListener("click", function () {
+      current = b.getAttribute("data-shape");
+      document.querySelectorAll(".shape").forEach(function (o) { o.classList.toggle("active", o === b); });
+    });
+  });
+  var spinBtn = document.getElementById("spinBtn");
+  spinBtn.addEventListener("click", function () {
+    auto = !auto;
+    spinBtn.textContent = "AUTO: " + (auto ? "ON" : "OFF");
+  });
+
+  if (reduce) { auto = false; vx = vy = 0; draw(); cv.addEventListener("pointermove", draw); }
+  else requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
